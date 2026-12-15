@@ -46,6 +46,20 @@ const projects: ProjectCard[] = [
     link: '/projects/ar-medical-research',
     image: '/images/ar-research-mockup.png',
   },
+  {
+    caseStudyNumber: 'Case Study 03',
+    title: 'Shopfront — Content Planner',
+    titleBold: 'Shopfront',
+    titleLight: 'Content Planner',
+    platforms: ['SaaS', 'UI Design', 'Product'],
+    readTime: 'Live Demo',
+    stat1Number: '6',
+    stat1Label: 'Tools in one dashboard — calendar, shoot days, hooks & more',
+    stat2Number: '1 → many',
+    stat2Label: 'Plan content for several local brands in one place',
+    link: 'https://contentcreationsaas.netlify.app/',
+    image: '/images/shopfront-mockup.png',
+  },
 ]
 
 function CardTicker({ readTime }: { readTime: string }) {
@@ -83,6 +97,29 @@ function CardTicker({ readTime }: { readTime: string }) {
         ))}
       </div>
     </div>
+  )
+}
+
+/* Renders a Next.js Link for internal routes, or a normal anchor (new tab) for external URLs */
+function CardLink({ href, style, children, onMouseEnter, onMouseLeave }: {
+  href: string
+  style: React.CSSProperties
+  children: React.ReactNode
+  onMouseEnter?: React.MouseEventHandler<HTMLElement>
+  onMouseLeave?: React.MouseEventHandler<HTMLElement>
+}) {
+  const external = /^https?:\/\//.test(href)
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" style={style} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
+        {children}
+      </a>
+    )
+  }
+  return (
+    <Link href={href} style={style} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
+      {children}
+    </Link>
   )
 }
 
@@ -242,7 +279,7 @@ function ProjectCardComponent({ card, index }: { card: ProjectCard; index: numbe
           transition: 'opacity 0.25s ease',
           pointerEvents: hovered ? 'auto' : 'none',
         }}>
-          <Link
+          <CardLink
             href={card.link}
             style={{
               background: '#F5F2EC',
@@ -259,7 +296,7 @@ function ProjectCardComponent({ card, index }: { card: ProjectCard; index: numbe
             }}
           >
             See Project
-          </Link>
+          </CardLink>
         </div>
       </div>
 
@@ -314,7 +351,7 @@ function ProjectCardComponent({ card, index }: { card: ProjectCard; index: numbe
 
         {/* CTA button — right aligned */}
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <Link
+          <CardLink
             href={card.link}
             style={{
               display: 'inline-block',
@@ -333,8 +370,8 @@ function ProjectCardComponent({ card, index }: { card: ProjectCard; index: numbe
             onMouseEnter={e => (e.currentTarget.style.opacity = '0.8')}
             onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
           >
-            View Case Study →
-          </Link>
+            {/^https?:\/\//.test(card.link) ? 'View Live Project →' : 'View Case Study →'}
+          </CardLink>
         </div>
       </div>
     </div>
@@ -423,7 +460,7 @@ export function WorkSection() {
           className="fade-up work-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(2, 1fr)',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
             gap: '24px',
             transitionDelay: '0.1s',
           }}
