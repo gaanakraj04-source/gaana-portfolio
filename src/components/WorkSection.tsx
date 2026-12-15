@@ -399,7 +399,7 @@ export function WorkSection() {
       style={{
         background: 'var(--offwhite)',
         minHeight: '100vh',
-        padding: '6rem 3rem',
+        padding: 'clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 3rem)',
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -413,6 +413,8 @@ export function WorkSection() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-end',
+            flexWrap: 'wrap',
+            gap: '1rem',
             marginBottom: '3rem',
             borderBottom: '1px solid rgba(13,34,64,0.12)',
             paddingBottom: '2rem',
