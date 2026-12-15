@@ -58,7 +58,7 @@ const projects: ProjectCard[] = [
     stat2Number: '1 → many',
     stat2Label: 'Plan content for several local brands in one place',
     link: 'https://contentcreationsaas.netlify.app/',
-    image: '/images/shopfront-mockup.png',
+    image: '/images/shopfront-mockup.svg',
   },
 ]
 

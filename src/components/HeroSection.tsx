@@ -47,6 +47,8 @@ export function HeroSection() {
           height: '100vh',
           paddingBottom: '6rem',
           paddingTop: '8rem',
+          paddingLeft: '1.5rem',
+          paddingRight: '1.5rem',
         }}
       >
         {/* Status label */}
@@ -138,7 +140,7 @@ export function HeroSection() {
             textAlign: 'center',
           }}
         >
-          Creative Product Designer
+          Creative Product Designer &amp; Content Creator
         </p>
 
         {/* CTA Button */}
@@ -234,6 +236,10 @@ export function HeroSection() {
         .fade-up.visible {
           opacity: 1;
           transform: translateY(0);
+        }
+        /* On tablets/phones the decorative side quote would overlap the content, so hide it */
+        @media (max-width: 900px) {
+          .hero-quote { display: none !important; }
         }
       `}</style>
     </section>
